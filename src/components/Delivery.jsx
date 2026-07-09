@@ -98,36 +98,64 @@ export default function Delivery({ order, onBack }) {
   );
 }
 
-/** Decorative street-grid map with an orange delivery route, echoing the design mock. */
+/** Stylized street-grid map with labeled roads, delivery route, pin, and courier marker. */
 function StylizedMap() {
   return (
-    <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="400" fill="#EDEBE8" />
+    <svg viewBox="0 0 400 480" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="480" fill="#EDEBE8" />
+
       {/* vertical streets */}
       {[40, 100, 160, 220, 280, 340].map((x) => (
-        <rect key={`v-${x}`} x={x} y="0" width="6" height="400" fill="#FFFFFF" />
+        <rect key={`v-${x}`} x={x} y="0" width="6" height="480" fill="#FFFFFF" />
       ))}
       {/* horizontal streets */}
-      {[40, 110, 180, 250, 320].map((y) => (
+      {[60, 130, 200, 270, 340, 400].map((y) => (
         <rect key={`h-${y}`} x="0" y={y} width="400" height="6" fill="#FFFFFF" />
       ))}
-      {/* main avenue */}
-      <rect x="250" y="0" width="14" height="400" fill="#FFFFFF" />
+      {/* main avenue (diagonal-ish wide road) */}
+      <rect x="250" y="0" width="16" height="480" fill="#FFFFFF" />
 
-      {/* route path */}
+      {/* street labels */}
+      <g fontFamily="sans-serif" fill="#B5B0AA" fontSize="10" fontWeight="600">
+        <text x="46" y="40" transform="rotate(-90 46 40)">97th St</text>
+        <text x="106" y="40" transform="rotate(-90 106 40)">96th St</text>
+        <text x="166" y="40" transform="rotate(-90 166 40)">95th St</text>
+        <text x="300" y="50">2nd Ave</text>
+        <text x="300" y="330">3rd Ave</text>
+        <text x="70" y="215">86th Street</text>
+        <text x="70" y="360">86th St</text>
+        <text x="46" y="280" transform="rotate(-90 46 280)">88th Street</text>
+        <text x="10" y="330" transform="rotate(-90 10 330)">85th Street</text>
+        <text x="228" y="300" transform="rotate(-90 228 300)">19th Avenue</text>
+        <text x="270" y="420" transform="rotate(-90 270 420)">Jawaharlal Nehru Road</text>
+        <text x="90" y="245" fontSize="9">Nirmala Girls HSS</text>
+      </g>
+
+      {/* delivery route path */}
       <polyline
-        points="150,140 150,90 260,90 260,220"
+        points="150,180 150,130 260,130 260,290"
         fill="none"
         stroke="#C17F52"
         strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+
       {/* destination pin */}
-      <circle cx="150" cy="150" r="9" fill="#C17F52" />
-      <circle cx="150" cy="150" r="4" fill="#FFFFFF" />
-      {/* courier marker */}
-      <circle cx="260" cy="225" r="12" fill="#FFFFFF" stroke="#C17F52" strokeWidth="3" />
+      <g transform="translate(150,180)">
+        <path
+          d="M0,-22 C11,-22 20,-13 20,-2 C20,14 0,30 0,30 C0,30 -20,14 -20,-2 C-20,-13 -11,-22 0,-22 Z"
+          fill="#C17F52"
+        />
+        <circle cx="0" cy="-2" r="7" fill="#FFFFFF" />
+      </g>
+
+      {/* courier marker (photo bubble) */}
+      <g transform="translate(260,295)">
+        <circle r="16" fill="#FFFFFF" stroke="#C17F52" strokeWidth="3" />
+        <circle r="11" fill="#EADFD3" />
+        <text y="4" textAnchor="middle" fontSize="12">🛵</text>
+      </g>
     </svg>
   );
 }
