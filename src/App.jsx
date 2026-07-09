@@ -43,11 +43,15 @@ export default function App() {
     <div className="min-h-screen w-full flex items-center justify-center bg-neutral-200 sm:py-8">
       <div className="device-frame relative w-full h-screen sm:h-[844px] sm:w-[390px] sm:rounded-[2.5rem] overflow-hidden bg-white">
         {screen === SCREENS.ONBOARDING && (
-          <Onboarding onGetStarted={() => setScreen(SCREENS.HOME)} />
+          <Onboarding
+            key="onboarding"
+            onGetStarted={() => setScreen(SCREENS.HOME)}
+          />
         )}
 
         {screen === SCREENS.HOME && (
           <Home
+            key="home"
             onSelectCoffee={handleSelectCoffee}
             onAddToBag={handleAddToBag}
             bagCount={bagCount}
@@ -56,6 +60,7 @@ export default function App() {
 
         {screen === SCREENS.DETAIL && selectedCoffee && (
           <Detail
+            key="detail"
             coffee={selectedCoffee}
             onBack={() => setScreen(SCREENS.HOME)}
             onBuyNow={handleBuyNow}
@@ -64,6 +69,7 @@ export default function App() {
 
         {screen === SCREENS.ORDER && pendingOrder && (
           <Order
+            key="order"
             order={pendingOrder}
             onBack={() => setScreen(SCREENS.DETAIL)}
             onPlaceOrder={handlePlaceOrder}
@@ -71,7 +77,11 @@ export default function App() {
         )}
 
         {screen === SCREENS.DELIVERY && placedOrder && (
-          <Delivery order={placedOrder} onBack={() => setScreen(SCREENS.HOME)} />
+          <Delivery
+            key="delivery"
+            order={placedOrder}
+            onBack={() => setScreen(SCREENS.HOME)}
+          />
         )}
       </div>
     </div>
