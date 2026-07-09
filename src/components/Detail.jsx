@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useLayoutEffect, useState } from 'react';
 import { ChevronLeft, Heart, Star, Truck, Coffee, Package } from 'lucide-react';
 import StatusBar from './StatusBar.jsx';
 import { sizePriceModifier } from '../data/coffees.js';
@@ -9,6 +9,14 @@ export default function Detail({ coffee, onBack, onBuyNow }) {
   const [size, setSize] = useState('M');
   const [liked, setLiked] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const scrollRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+    window.scrollTo(0, 0);
+  }, [coffee]);
 
   const price = coffee.price + sizePriceModifier[size];
 
@@ -39,7 +47,7 @@ export default function Detail({ coffee, onBack, onBuyNow }) {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto no-scrollbar px-6">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto no-scrollbar px-6">
         {/* Product image */}
         <div className="mt-2 rounded-2xl overflow-hidden h-56">
           <img

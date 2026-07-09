@@ -1,9 +1,14 @@
+import { useLayoutEffect } from 'react';
 import { ChevronLeft, LocateFixed, Phone, Bike } from 'lucide-react';
 
 const STEPS = ['Order Placed', 'Preparing', 'On the way', 'Delivered'];
 
 export default function Delivery({ order, onBack }) {
   const completedSteps = 3; // "Delivered your order" is the active/last completed step
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="h-full w-full flex flex-col bg-white">

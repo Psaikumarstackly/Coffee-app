@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useLayoutEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,6 +18,14 @@ const DELIVERY_FEE_DISCOUNTED = 1.0;
 export default function Order({ order, onBack, onPlaceOrder }) {
   const [fulfillment, setFulfillment] = useState('Deliver');
   const [qty, setQty] = useState(1);
+  const scrollRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   const { coffee, price } = order;
   const itemTotal = price * qty;
@@ -35,7 +43,7 @@ export default function Order({ order, onBack, onPlaceOrder }) {
         <div className="w-6" />
       </div>
 
-      <div className="flex-1 overflow-y-auto no-scrollbar px-6">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto no-scrollbar px-6">
         {/* Deliver / Pick up toggle */}
         <div className="grid grid-cols-2 bg-neutral-100 rounded-xl p-1">
           {['Deliver', 'Pick Up'].map((mode) => (
